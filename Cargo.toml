@@ -19,19 +19,81 @@ exclude = [
   "examples/example-cli"
 ]
 
+[workspace.package]
+edition = "2021"
+rust-version = "1.70"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Local workspace crates
+masking = { path = "crates/masking" }
+hyperswitch_masking = { path = "crates/masking", package = "masking" }
+router_derive = { path = "crates/router_derive" }
+router_env = { path = "crates/router_env" }
+injector = { path = "crates/injector" }
+ucs_common_utils = { path = "backend/common_utils" }
+ucs_cards = { path = "backend/cards" }
+ucs_common_enums = { path = "backend/common_enums" }
+domain_types = { path = "backend/domain_types" }
+interfaces = { path = "backend/interfaces" }
+tracing-kafka = { path = "backend/tracing-kafka" }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_urlencoded = "0.7"
+serde_qs = "0.12"
+serde_with = "3.7"
+
+# Error handling
+error-stack = "0.4"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# gRPC
+tonic = "0.11"
+prost = "0.13"
+
+# Utilities
+uuid = { version = "1", features = ["v4"] }
+time = "0.3"
+chrono = "0.4"
+base64 = "0.21"
+once_cell = "1.19"
+strum = { version = "0.26", features = ["derive"] }
+url = "2.5"
+bytes = "1"
+regex = "1.11"
+
+# Kafka
+rdkafka = "0.36"
+
+# API documentation
+utoipa = { version = "4.2.0", features = ["preserve_order", "preserve_path_order"] }
+
+# Prometheus metrics (optional)
+prometheus = { version = "0.13"}
 
 [profile.release]
 strip = true
 lto = true
 codegen-units = 1
 
-
 [workspace.lints.rust]
 unsafe_code = "forbid"
-rust_2018_idioms = { level = "warn", priority = -1 } # Remove priority once https://github.com/rust-lang/rust-clippy/pull/12827 is available in stable clippy
+rust_2018_idioms = { level = "warn", priority = -1 }
 unused_qualifications = "warn"
-# missing_debug_implementations = "warn"
-# missing_docs = "warn"
 
 [workspace.lints.clippy]
 as_conversions = "warn"
@@ -52,6 +114,12 @@ unreachable = "warn"
 unwrap_in_result = "warn"
 unwrap_used = "warn"
 use_self = "warn"
-
-# Lints to allow
 option_map_unit_fn = "allow"
+
+[patch.crates-io]
+hyperswitch_masking = { path = "crates/masking", package = "masking" }
+injector = { path = "crates/injector" }
+router_derive = { path = "crates/router_derive" }
+router_env = { path = "crates/router_env" }
+ucs_common_utils = { path = "backend/common_utils" }
+ucs_cards = { path = "backend/cards" }
